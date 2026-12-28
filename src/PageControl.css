@@ -1,0 +1,32 @@
+@import "./tokens.css";
+
+.ui-pages {
+  display: inline-flex;
+  width: max-content;
+  padding-inline: 8px;
+  border-radius: 50px;
+  color: var(--buttons-ghost-content);
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  backdrop-filter: blur(15px);
+}
+.ui-pages[data-count="7"] { padding-inline: 7px; }
+.ui-pages button {
+  display: grid;
+  place-items: center;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: width 100ms ease-out;
+}
+.ui-pages span {
+  border-radius: 999px;
+  background: currentColor;
+  opacity: .3;
+  transition: width 100ms ease-out, height 100ms ease-out, opacity 100ms ease-out;
+}
+.ui-pages [aria-current] span { opacity: 1; }
+.ui-pages button:focus-visible { outline: 2px solid var(--buttons-accent-bg); }

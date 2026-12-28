@@ -1,0 +1,18 @@
+@import "./tokens.css";
+
+[data-surface="light"] { --group-bg: var(--surface-2); }
+[data-surface="dark"] { --group-bg: var(--surface-1); }
+.ui-group {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 26px;
+  -webkit-mask-box-image: url(./panel.svg) 61 fill / 41.6px;
+  background: var(--group-bg, var(--surface-1));
+  color: var(--buttons-ghost-content);
+}
+.ui-group > .ui-divider {
+  position: relative;
+  width: auto;
+  margin: -1px 16px 0;
+  pointer-events: none;
+}

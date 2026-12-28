@@ -1,0 +1,57 @@
+@import "./PopoverSurface.css";
+
+:root, [data-theme="light"] { --picker-secondary: #5d5d5c; }
+[data-theme="dark"] { --picker-secondary: #999998; }
+.ui-picker {
+  display: grid;
+  padding: 8px 17px;
+  max-width: 100%;
+  align-items: center;
+  user-select: none;
+}
+.picker-time { width: 176px; grid-template-columns: 1fr 14px 1fr; }
+.picker-date { width: 320px; grid-template-columns: 56fr 150fr 80fr; }
+.picker-year { width: 254px; grid-template-columns: 120fr 100fr; }
+.picker-colon {
+  position: relative;
+  text-align: center;
+  font: var(--font-h2-bold);
+}
+.picker-wheel {
+  position: relative;
+  height: 180px;
+  perspective: 600px;
+  overflow: hidden;
+  touch-action: none;
+  cursor: pointer;
+}
+.picker-highlight {
+  position: absolute;
+  inset: 0 8px;
+  height: 38px;
+  margin-block: auto;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: .05;
+  pointer-events: none;
+}
+.picker-wheel span {
+  position: absolute;
+  inset: 72px 0 auto;
+  height: 36px;
+  transform: translateZ(-105px) rotateX(calc(var(--offset) * -20deg)) translateZ(105px);
+  display: grid;
+  place-items: center;
+  color: var(--picker-secondary);
+  font: var(--font-p2-regular);
+  opacity: 0;
+  transition: transform 160ms ease-out, opacity 160ms ease-out, color 160ms ease-out, font-size 160ms ease-out;
+}
+.picker-wheel [data-distance="1"] { opacity: 1; font: var(--font-p1-regular); }
+.picker-wheel [data-distance="2"] { opacity: .55; }
+.picker-time .picker-wheel [data-distance="1"] { opacity: 1; font: var(--font-p1-medium); }
+.picker-wheel [data-distance="0"] { opacity: 1; font: var(--font-h3-medium); color: var(--buttons-ghost-content); }
+.picker-wheel:focus-visible { outline: 2px solid var(--buttons-accent-bg); }
+@media (prefers-reduced-motion: reduce) {
+  .picker-wheel span { transition: none; }
+}

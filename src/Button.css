@@ -1,0 +1,96 @@
+@import "./tokens.css";
+[data-surface="light"] {
+  --secondary-bg: var(--buttons-secondary-on-light-bg);
+  --secondary-content: var(--buttons-secondary-on-light-content);
+}
+[data-surface="dark"] {
+  --secondary-bg: var(--buttons-secondary-on-dark-bg);
+  --secondary-content: var(--buttons-secondary-on-dark-content);
+}
+
+.ui-button {
+  --bg: var(--buttons-primary-bg);
+  --icon: 20px;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: max-content;
+  --size: 44px;
+  height: var(--size);
+  gap: 6px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--buttons-primary-content);
+  font: var(--font-p1-medium);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ui-button[data-size="L"] { --size: 48px; }
+.ui-button[data-size="S"] { --size: 40px; }
+.ui-button[data-size="XS"] {
+  --icon: 18px;
+  --size: 32px;
+  padding-inline: 12px;
+  gap: 4px;
+  font-size: 15px;
+  line-height: 20px;
+}
+.ui-button.ui-icon-button {
+  --icon: 24px;
+  width: var(--size);
+  padding: 0;
+  flex-shrink: 0;
+}
+.ui-icon-button[data-size="XS"] { --icon: 20px; }
+.ui-label { text-box: trim-both cap alphabetic; }
+.ui-icon, .ui-icon svg { display: block; width: var(--icon); height: var(--icon); }
+.ui-button[data-variant="accent"] {
+  --bg: var(--buttons-accent-bg);
+  color: var(--buttons-accent-content);
+}
+.ui-button[data-variant="secondary"] {
+  --bg: var(--secondary-bg, var(--buttons-secondary-on-light-bg));
+  color: var(--secondary-content, var(--buttons-secondary-on-light-content));
+}
+.ui-button[data-variant="ghost"] {
+  color: var(--buttons-ghost-content);
+}
+.ui-button:not([data-variant="ghost"])::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -2px;
+  background: var(--bg);
+  clip-path: inset(2px round 999px);
+  transition: clip-path var(--hover-duration) ease-in-out;
+}
+@media (hover: hover) {
+  .ui-button:not([data-variant="ghost"]):enabled:hover::before {
+    clip-path: inset(1px round 999px);
+  }
+}
+.ui-button:focus-visible {
+  outline: 2px solid var(--focus-ring, var(--buttons-accent-bg));
+  outline-offset: 2px;
+}
+.ui-button:not([data-variant="ghost"]):focus-visible { outline-offset: 3px; }
+.ui-button:not([data-variant="ghost"]):focus-visible::before { clip-path: inset(1px round 999px); }
+.ui-button:not([data-variant="ghost"]):enabled:active::before {
+  clip-path: inset(0px round 999px);
+  transition-duration: var(--press-duration);
+}
+.ui-button:disabled { cursor: default; }
+.ui-button:disabled[aria-busy="false"]:is([data-variant="primary"], [data-variant="accent"]) {
+  opacity: .4;
+}
+.ui-button:disabled:is([data-variant="secondary"], [data-variant="ghost"]) :is(.ui-label, .ui-icon) {
+  opacity: .2;
+}
+.ui-button[aria-busy="true"] > :not(.ui-loader) { visibility: hidden; }
+.ui-button > .ui-loader { position: absolute; }

@@ -1,0 +1,20 @@
+@import "./tokens.css";
+
+.ui-navigation-item::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -2px;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  clip-path: inset(2px round 999px);
+  transition: clip-path var(--hover-duration) ease-in-out, opacity var(--hover-duration) ease-in-out;
+}
+@media (hover: hover) {
+  .ui-navigation-item:hover::before { clip-path: inset(1px round 999px); opacity: .05; }
+}
+.ui-navigation-item:active::before { clip-path: inset(0px round 999px); transition-duration: var(--press-duration); opacity: .05; }
+.ui-navigation-item[aria-current]::before { background: var(--buttons-primary-bg); opacity: 1; }
+.ui-navigation-item:focus-visible { outline: 2px solid var(--buttons-accent-bg); outline-offset: 2px; }

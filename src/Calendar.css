@@ -1,0 +1,135 @@
+.ui-calendar {
+  position: relative;
+  isolation: isolate;
+  width: 360px;
+  min-width: 324px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 16px;
+  color: var(--buttons-ghost-content);
+}
+.ui-calendar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--surface-1);
+  border-radius: 38px;
+  -webkit-mask-box-image: url(./panel.svg) 61 fill / 61px;
+}
+.calendar-header, .calendar-month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  font: var(--font-h3-medium);
+  text-transform: capitalize;
+}
+.calendar-header { margin-bottom: 12px; }
+.calendar-header > span { padding-left: 8px; }
+.cal-up svg { transform: rotate(90deg); }
+.cal-down svg { transform: rotate(-90deg); }
+.cal-next svg { transform: rotate(180deg); }
+.calendar-month, .calendar-grid button {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+}
+.calendar-month { gap: 8px; }
+.calendar-header .picker-year {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 68px;
+  transform: translateX(-50%);
+  padding: 17px;
+  row-gap: 9px;
+  text-transform: none;
+}
+.calendar-header .picker-highlight { top: 88px; bottom: auto; margin: 0; }
+.calendar-header .picker-year .ui-button { grid-column: 1 / -1; width: 100%; }
+.calendar-weekdays, .calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 42px);
+  justify-content: space-between;
+  row-gap: 3px;
+  text-align: center;
+}
+.calendar-weekdays {
+  margin-bottom: 3px;
+  font: var(--font-p3-regular);
+  line-height: 16px;
+  color: var(--picker-secondary);
+}
+.calendar-grid button {
+  position: relative;
+  appearance: none;
+  overflow: visible;
+  height: 42px;
+  font: var(--font-p1-medium);
+  line-height: 24px;
+  border-radius: 999px;
+}
+.ui-calendar[data-events="true"] .calendar-grid button { height: 60px; padding: 8px 0 28px; }
+.calendar-grid button:nth-child(7n), .calendar-grid button:nth-child(7n+6) { color: var(--picker-secondary); }
+.calendar-grid button:focus-visible { outline: 2px solid var(--buttons-accent-bg); outline-offset: 3px; }
+.calendar-grid button::before, .event-count::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--buttons-ghost-content);
+  pointer-events: none;
+}
+.calendar-grid button::before {
+  inset: -2px;
+  opacity: 0;
+  clip-path: inset(2px round 999px);
+  transition: clip-path var(--hover-duration) ease-in-out, opacity var(--hover-duration) ease-in-out;
+}
+.calendar-grid button:is(:hover, :focus-visible)::before { clip-path: inset(1px round 999px); opacity: .05; }
+.calendar-grid button:active::before { clip-path: inset(0px round 999px); transition-duration: var(--press-duration); opacity: .05; }
+.calendar-grid button[aria-pressed="true"] { color: var(--buttons-primary-content); }
+.calendar-grid button[aria-pressed="true"]::before { background: var(--buttons-primary-bg); opacity: 1; }
+.day-number { position: relative; }
+.calendar-grid [aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: 5px 0 auto;
+  margin: auto;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #d9232e;
+}
+.event-count {
+  isolation: isolate;
+  border-radius: 50%;
+  position: absolute;
+  inset: 33px 0 auto;
+  margin: auto;
+  width: 18px;
+  height: 18px;
+  color: var(--picker-secondary);
+  font: var(--font-p4-medium);
+  line-height: 18px;
+}
+.event-count::before { z-index: -1; opacity: .05; }
+.calendar-grid [aria-pressed="true"] .event-count { color: var(--buttons-ghost-content); }
+.calendar-grid [aria-pressed="true"] .event-count::before { background: var(--surface-1); opacity: 1; }
+
+.ui-calendar[data-events="true"] .calendar-days {
+  /* Оставляем место для Pressed и кольца фокуса вокруг крайних дат. */
+  box-sizing: content-box;
+  padding: 5px;
+  margin: -5px;
+  overflow: hidden;
+}
+.calendar-grid button[inert] { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .calendar-days { transition: height 200ms ease-out; }
+  .calendar-grid, .cal-up svg, .cal-down svg { transition: transform 200ms ease-out; }
+  .calendar-grid button { transition: opacity 200ms ease-out; }
+}

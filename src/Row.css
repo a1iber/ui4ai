@@ -1,0 +1,67 @@
+@import "./tokens.css";
+
+:root, [data-theme="light"] { --row-secondary: #5d5d5c; }
+[data-theme="dark"] { --row-secondary: #999998; }
+[data-surface="light"] { --row-bg: var(--surface-2); }
+[data-surface="dark"] { --row-bg: var(--surface-1); }
+.ui-row, .row-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ui-row {
+  --row-padding: 16px;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 52px;
+  padding-inline: 16px;
+  font: var(--font-p1-regular);
+  color: var(--buttons-ghost-content);
+}
+.ui-row[data-size="L"] { min-height: 48px; }
+.ui-row[data-size="M"] { min-height: 44px; }
+.ui-row[data-size="S"] { min-height: 40px; --row-padding: 14px; }
+.ui-row[data-background="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--row-bg, var(--surface-2));
+  border-radius: 26px;
+  -webkit-mask-box-image: url(./panel.svg) 61 fill / 41.6px;
+}
+.ui-row > .ui-selection, .row-actions, .row-image, .row-icon { flex: none; }
+.row-image {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-block: var(--row-padding);
+}
+.row-icon { display: flex; color: var(--buttons-ghost-content); }
+.row-icon svg { width: 20px; height: 20px; }
+.row-actions { color: var(--text-tertiary); }
+.row-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+  min-width: 0;
+  padding-block: var(--row-padding);
+}
+.row-copy span, .row-detail {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-box: trim-both cap alphabetic;
+}
+.row-subtitle, .row-detail { color: var(--row-secondary); font: var(--font-p2-regular); }
+.row-detail { max-width: 52px; }
+@supports not (text-box: trim-both cap alphabetic) {
+  .row-copy span:first-child { margin-block: -5px; }
+  .row-subtitle { margin-block: -4.5px; }
+}
+.ui-row > .ui-divider { position: absolute; bottom: 0; width: calc(100% - 32px); }
+.ui-row > .ui-avatar { margin-block: var(--row-padding); }

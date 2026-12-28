@@ -1,0 +1,62 @@
+.ui-breadcrumbs {
+  --picker-width: 176px;
+  --picker-gap: 8px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  color: var(--text-tertiary);
+  font: var(--font-p2-regular);
+}
+.ui-breadcrumbs button, .ui-breadcrumbs > span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 40px;
+  padding: 0 8px;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  isolation: isolate;
+}
+.ui-breadcrumbs button { transition: color var(--hover-duration) ease-in-out; }
+.ui-breadcrumbs button:active { transition-duration: var(--press-duration); }
+.ui-breadcrumbs > span {
+  font: var(--font-p2-medium);
+  cursor: default;
+}
+.ui-breadcrumbs > span, .ui-breadcrumbs button:is(:hover,:active), .ui-breadcrumbs .crumb-more {
+  color: var(--buttons-ghost-content);
+}
+.ui-breadcrumbs .crumb-more { width: 42px; }
+.ui-breadcrumbs .crumb-more::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--surface-2);
+  border-radius: 999px;
+  inset: 7px -2px;
+  clip-path: inset(2px round 999px);
+  transition: clip-path var(--hover-duration) ease-in-out;
+}
+.ui-breadcrumbs .crumb-more:hover::before { clip-path: inset(1px round 999px); }
+.ui-breadcrumbs .crumb-more:active::before { clip-path: inset(0px round 999px); transition-duration: var(--press-duration); }
+.crumb-more::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: -7px 0, 7px 0;
+}
+.ui-breadcrumbs .picker-wheel span {
+  display: block;
+  line-height: 36px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

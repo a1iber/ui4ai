@@ -1,0 +1,11 @@
+.page-anchor { position: relative; display: flex; }
+.page-anchor .page-picker {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + var(--picker-gap, 12px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--picker-width, 90px);
+  padding-block: 17px;
+  max-width: none;
+}

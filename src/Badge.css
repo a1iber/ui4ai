@@ -1,0 +1,52 @@
+@import "./tokens.css";
+
+:root, [data-theme="light"] {
+  --badge-accent-content: #571ca7;
+  --badge-success-content: #076710;
+  --badge-warning-content: #946600;
+  --badge-error-content: #b31728;
+}
+[data-theme="dark"] {
+  --badge-accent-content: #c9a5ff;
+  --badge-success-content: #78df80;
+  --badge-warning-content: #ffe479;
+  --badge-error-content: #ff9da5;
+}
+.ui-badge {
+  --icon: 18px;
+  --dot: 10px;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  max-width: 100%;
+  height: 36px;
+  padding-inline: 12px;
+  gap: 6px;
+  border-radius: 999px;
+  font: var(--font-p2-regular);
+  color: var(--buttons-ghost-content);
+  background: var(--surface-2);
+}
+[data-surface="dark"] .ui-badge[data-color="Neutral"] { background: var(--surface-1); }
+.ui-badge[data-color="Accent"] { background: var(--status-focus); color: var(--badge-accent-content); }
+.ui-badge[data-color="Success"] { background: var(--status-online); color: var(--badge-success-content); }
+.ui-badge[data-color="Warning"] { background: var(--status-away); color: var(--badge-warning-content); }
+.ui-badge[data-color="Error"] { background: var(--status-busy); color: var(--badge-error-content); }
+.ui-badge[data-size="S"] { height: 32px; }
+.ui-badge:is([data-size="XS"], [data-size="XXS"]) {
+  --icon: 16px;
+  --dot: 8px;
+  height: 28px;
+  padding-inline: 10px;
+  gap: 4px;
+  font-size: 13px;
+  line-height: 18px;
+}
+.ui-badge[data-size="XXS"] { --icon: 12px; height: 20px; padding-inline: 6px; }
+.ui-badge-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ui-badge-icon { flex: none; width: var(--icon); height: var(--icon); }
+.ui-badge-icon svg { display: block; width: 100%; height: 100%; }

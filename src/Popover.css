@@ -1,0 +1,32 @@
+@import "./tokens.css";
+
+.ui-popover {
+  position: relative;
+  isolation: isolate;
+  width: 130px;
+  min-height: 52px;
+  color: var(--buttons-ghost-content);
+}
+.ui-popover-shape {
+  position: absolute;
+  inset: -14px 0 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.ui-popover-shape[data-bottom="true"] {
+  inset: 0 0 -14px;
+  transform: scaleY(-1);
+}
+.ui-popover-shadow { position: absolute; top: -50px; left: -50px; }
+.ui-popover-glass {
+  height: 100%;
+  background: color-mix(in srgb, var(--surface-1) 85%, transparent);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+.ui-tooltip {
+  display: block;
+  padding: 15px 20px;
+  overflow-wrap: anywhere;
+  font: var(--font-p1-regular);
+}

@@ -1,0 +1,37 @@
+.ui-avatar-group {
+  --overlap: 4px;
+  --gap: var(--overlap);
+  display: inline-flex;
+  color: var(--buttons-ghost-content);
+  font: var(--font-p1-medium);
+}
+.ui-avatar-group[data-size="60"] { --overlap: 5px; }
+.ui-avatar-group[data-size="40"] { --gap: 3px; }
+.ui-avatar-group[data-size="32"] {
+  --overlap: 3px;
+  font: var(--font-p2-medium);
+}
+.ui-avatar-group > * + * {
+  margin-left: calc(-1 * var(--overlap));
+  border-radius: 50%;
+  overflow: hidden;
+  mask-image: radial-gradient(circle at calc(var(--overlap) - 50%) 50%,
+    transparent calc(var(--diameter) / 2 + var(--gap)), black 0);
+}
+.avatar-counter {
+  display: grid;
+  place-items: center;
+  width: var(--diameter);
+  height: var(--diameter);
+  box-sizing: border-box;
+  padding-left: 4px;
+  position: relative;
+}
+.avatar-counter::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  opacity: .05;
+}
+.ui-avatar-group[data-size="32"] .avatar-counter { padding-left: 2px; }

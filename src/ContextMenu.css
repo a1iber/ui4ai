@@ -1,0 +1,59 @@
+@import "./PopoverSurface.css";
+
+:root, [data-theme="light"] { --menu-title: #999998; }
+[data-theme="dark"] { --menu-title: #5d5d5c; }
+
+.ui-context-menu {
+  display: flex;
+  flex-direction: column;
+  width: 171px;
+  padding: 20px;
+  gap: 24px;
+}
+.ui-menu-group, .ui-menu-label {
+  position: relative;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ui-menu-group {
+  color: var(--menu-title);
+  font-size: 13px;
+  line-height: 18px;
+  margin-block: -4.5px;
+}
+.ui-context-menu button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  margin: -10px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+.ui-context-menu > .ui-divider { position: relative; }
+.ui-menu-label { flex: 1; }
+.ui-context-menu svg { display: block; flex: none; width: 20px; height: 20px; }
+.ui-context-menu button::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  clip-path: inset(2px round 999px);
+  transition: clip-path var(--hover-duration) ease-in-out, opacity var(--hover-duration) ease-in-out;
+}
+@media (hover: hover) {
+  .ui-context-menu button:hover::before { clip-path: inset(1px round 999px); opacity: .05; }
+}
+.ui-context-menu button:active::before { clip-path: inset(0px round 999px); transition-duration: var(--press-duration); opacity: .05; }
+.ui-context-menu button:focus-visible { outline: 2px solid var(--buttons-accent-bg); }

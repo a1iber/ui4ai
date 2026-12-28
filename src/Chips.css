@@ -1,0 +1,62 @@
+@import "./tokens.css";
+
+.chip {
+  --icon: 18px;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  max-width: 100%;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  font: var(--font-p2-regular);
+  color: var(--buttons-ghost-content);
+  background: transparent;
+  cursor: pointer;
+  transition: color 100ms ease-out;
+}
+.chip[data-size="S"] { height: 32px; }
+.chip[data-size="XS"] {
+  --icon: 16px;
+  height: 28px;
+  padding-inline: 10px;
+  gap: 4px;
+  font-size: 13px;
+  line-height: 18px;
+}
+.chip[data-removable] { padding-right: 8px; }
+.chip-label { text-box: trim-both cap alphabetic; overflow-wrap: anywhere; }
+.chip-icon, .chip > svg {
+  flex: none;
+  width: var(--icon);
+  height: var(--icon);
+}
+.chip[data-removable] .chip-icon { --icon-size: calc(var(--icon) + 2px); width: var(--icon-size); height: var(--icon-size); }
+.chip-icon svg { display: block; width: 100%; height: 100%; }
+.chip::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -2px;
+  border-radius: inherit;
+  background: var(--surface-2);
+  clip-path: inset(2px round 999px);
+  transition: clip-path var(--hover-duration) ease-in-out, background-color 100ms ease-out;
+}
+:where([data-surface="dark"]) .chip::before { background: var(--surface-1); }
+.chip[aria-pressed="true"] { color: var(--buttons-primary-content); }
+.chip[aria-pressed="true"]::before { background: var(--buttons-primary-bg); }
+.chip:disabled { opacity: .4; cursor: default; }
+.chip:focus-visible { outline: 2px solid var(--buttons-accent-bg); outline-offset: 2px; }
+@media (hover: hover) {
+  .chip:enabled:hover::before { clip-path: inset(1px round 999px); }
+}
+.chip:enabled:active::before { clip-path: inset(0px round 999px); transition-duration: var(--press-duration); }
+@media (prefers-reduced-motion: reduce) {
+  .chip, .chip::before { transition: none; }
+}

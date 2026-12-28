@@ -1,0 +1,13 @@
+.ui-input-bar {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  padding-inline: 4px;
+  background: var(--field-bg, var(--surface-1));
+  border-radius: 999px;
+}
+.ui-input-bar .ui-field { flex: 1; min-width: 0; padding-inline: 12px; }
+.ui-input-bar .ui-icon-button { --icon: 20px; }
+.ui-input-bar .ui-icon-button[data-size="XS"] { --icon: 18px; }
+.ui-input-bar[data-size="M"] .ui-button { --size: 36px; }

@@ -1,0 +1,11 @@
+@import "./tokens.css";
+
+.ui-loader {
+  display: block;
+  flex: none;
+  fill: var(--buttons-accent-bg);
+  animation: ui-spin 1040ms linear infinite;
+}
+.ui-loader[data-color="Primary"] { fill: var(--buttons-ghost-content); }
+.ui-loader[data-color="White"] { fill: white; }
+@keyframes ui-spin { to { transform: rotate(360deg); } }

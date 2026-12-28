@@ -1,0 +1,52 @@
+@import "./tokens.css";
+
+.ui-avatar {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  vertical-align: middle;
+  color: var(--buttons-ghost-content);
+  font: var(--font-h3-medium);
+}
+.avatar-face {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 0;
+}
+.avatar-face::before, .avatar-face img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.avatar-face::before {
+  content: "";
+  background: currentColor;
+  opacity: .05;
+}
+.ui-avatar[data-shape="Rounded"] .avatar-face::before,
+.ui-avatar[data-shape="Rounded"] .avatar-face img {
+  border-radius: 10px;
+  -webkit-mask-box-image: url(./avatar-shape.svg) 16 fill / 16px;
+}
+.avatar-face span { text-box: trim-both cap alphabetic; }
+.avatar-face svg { width: 24px; height: 24px; }
+.ui-avatar[data-size="32"] { font: var(--font-p2-medium); }
+.ui-avatar[data-size="32"] svg { width: 18px; height: 18px; }
+.ui-avatar:is([data-size="60"], [data-size="40"]) img { left: -.5px; }
+.ui-avatar > .ui-avatar-status { position: absolute; bottom: 0; right: 0; }
+.ui-avatar:is([data-size="60"], [data-size="40"], [data-size="32"]) > .ui-avatar-status { right: -.17px; }
+.ui-avatar-status {
+  display: inline-grid;
+  --dot: 8px;
+  padding: 3px;
+  border-radius: 50%;
+}
+.ui-avatar-status[data-size="Compact"] { --dot: 6px; padding: 2px; }
+.ui-avatar-status[data-color="Online"] { background: var(--status-online); }
+.ui-avatar-status[data-color="Busy"] { background: var(--status-busy); }
+.ui-avatar-status[data-color="Away"] { background: var(--status-away); }
+.ui-avatar-status[data-color="Focus"] { background: var(--status-focus); }
