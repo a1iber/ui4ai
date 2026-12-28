@@ -1,0 +1,7 @@
+@import "./tokens.css";
+
+.ui-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--surface-scrim);
+}

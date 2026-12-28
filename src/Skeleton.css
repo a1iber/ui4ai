@@ -1,0 +1,37 @@
+@import "./tokens.css";
+
+[data-surface="light"] { --skeleton-bg: var(--surface-2); --skeleton-peak: .1; }
+[data-surface="dark"] { --skeleton-bg: var(--surface-1); --skeleton-peak: .05; }
+
+.ui-skeleton {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  width: 160px;
+  max-width: 100%;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--skeleton-bg, var(--surface-2));
+  color: var(--buttons-ghost-content);
+}
+.ui-skeleton[data-shape="Circle"] { width: 40px; height: auto; aspect-ratio: 1; }
+.ui-skeleton[data-shape="Rounded"] {
+  height: 96px;
+  border-radius: 26px;
+  -webkit-mask-box-image: url(./skeleton-shape.svg) 42 fill / 42px;
+}
+.ui-skeleton[data-fill="true"] { width: 100%; height: 100%; }
+.ui-skeleton::before, .ui-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  opacity: .075;
+}
+.ui-skeleton::after { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .ui-skeleton[data-animate="true"]::after {
+    animation: skeleton-pulse 800ms ease-in-out infinite alternate;
+  }
+}
+@keyframes skeleton-pulse { to { opacity: var(--skeleton-peak, .1); } }

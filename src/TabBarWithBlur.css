@@ -1,0 +1,58 @@
+@import "./tokens.css";
+
+.ui-tab-backdrop {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 4px 10px 36px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.ui-tab-blur, .ui-tab-backdrop::after {
+  position: absolute;
+  inset: 0;
+}
+.ui-tab-blur {
+  -webkit-backdrop-filter: blur(var(--radius));
+  backdrop-filter: blur(var(--radius));
+  mask-image: linear-gradient(transparent var(--start), black calc(var(--start) + 25%));
+}
+.ui-tab-backdrop::after {
+  content: "";
+  background: linear-gradient(transparent, var(--page));
+}
+.ui-tab-bar {
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 30px;
+  background: color-mix(in srgb, var(--surface-1) 85%, transparent);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  box-shadow: inset 0 0 0 1px var(--popover-border), 0 4px 15px rgb(0 0 0 / 10%);
+}
+.ui-tab-bar button {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 48px;
+  height: 48px;
+  border: none;
+  padding: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--buttons-ghost-content);
+  font: var(--font-p3-regular);
+  cursor: pointer;
+}
+.ui-tab-bar [aria-current] { width: 110px; color: var(--buttons-primary-content); }
+.ui-tab-bar[data-type="Compact"] button { width: 56px; }
+.ui-tab-bar svg { flex: none; width: 24px; height: 24px; }
+.ui-tab-bar span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

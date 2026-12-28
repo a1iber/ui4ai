@@ -1,0 +1,45 @@
+@import "./controls.css";
+
+.ui-toggle {
+  --travel: 20px;
+  --gap: 2px;
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 64px;
+  height: 28px;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  border-radius: 999px;
+  background: var(--controls-unselected);
+  cursor: pointer;
+  transition: background-color 100ms ease-out;
+}
+.ui-toggle[data-size="M"] {
+  --travel: 18px;
+  width: 55px;
+  height: 24px;
+}
+.ui-toggle::before {
+  content: "";
+  position: absolute;
+  inset: 2px calc(2px + var(--travel)) 2px 2px;
+  clip-path: inset(var(--gap) round 999px);
+  border-radius: inherit;
+  background: var(--controls-indicator);
+  transition: clip-path var(--hover-duration) ease-in-out, transform 100ms ease-out;
+}
+.ui-toggle:checked { background: var(--controls-selected); }
+.ui-toggle:checked::before { transform: translateX(var(--travel)); }
+@media (hover: hover) {
+  .ui-toggle:enabled:hover { --gap: 1px; }
+}
+.ui-toggle:focus-visible {
+  --gap: 1px;
+  outline: 2px solid var(--focus-ring, var(--controls-selected));
+  outline-offset: 2px;
+}
+.ui-toggle:enabled:active { --gap: 0px; }
+.ui-toggle:enabled:active::before { transition-duration: var(--press-duration); }
+.ui-toggle:disabled { opacity: .4; cursor: default; }

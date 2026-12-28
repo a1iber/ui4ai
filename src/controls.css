@@ -1,0 +1,9 @@
+@import "./tokens.css";
+
+:root, [data-theme="light"] {
+  --controls-selected: #7b30e3;
+  --controls-unselected: #c9c9c8;
+  --controls-indicator: #fff;
+  --controls-marker: #c9c9c8;
+}
+[data-theme="dark"] { --controls-unselected: #5d5d5c; --controls-marker: #464646; }

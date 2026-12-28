@@ -1,0 +1,4 @@
+.ui-search { display: flex; align-items: center; gap: 8px; width: 100%; }
+.ui-search .ui-field { flex: 1; min-width: 0; }
+.ui-search .field-icon { color: var(--field-value); }
+.ui-search .ui-button { flex-shrink: 0; }

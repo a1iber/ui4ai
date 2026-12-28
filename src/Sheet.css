@@ -1,0 +1,46 @@
+@import "./tokens.css";
+
+.ui-sheet {
+  --offset: 0px;
+  position: relative;
+  box-sizing: border-box;
+  width: min(361px, 100%);
+  min-width: 140px;
+  padding-top: var(--offset);
+}
+.ui-sheet[data-type="Stacked"] { --offset: 10px; }
+.ui-sheet[data-device="Desktop"] {
+  width: min(calc(400px + var(--offset)), 100%);
+  padding: 0 0 0 var(--offset);
+}
+.ui-sheet[data-type="Stacked"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 10px 10px;
+  border-radius: 38px;
+  -webkit-mask-box-image: url(./panel.svg) 61 fill / 61px;
+  background: var(--surface-2);
+}
+.ui-sheet[data-device="Desktop"]::before { inset: 10px 30px 10px 0; }
+.sheet-panel {
+  position: relative;
+  padding-inline: 16px;
+  color: var(--buttons-ghost-content);
+  border-radius: 38px;
+  box-shadow: 0 4px 15px rgb(0 0 0 / 10%);
+  isolation: isolate;
+}
+.sheet-panel::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--surface-1);
+  border-radius: inherit;
+  -webkit-mask-box-image: url(./panel.svg) 61 fill / 61px;
+}
+.ui-sheet[data-device="Mobile"] .sheet-panel { border-radius: 38px 38px 0 0; }
+.ui-sheet[data-device="Mobile"] .sheet-panel::before {
+  -webkit-mask-box-image: url(./sheet-top.svg) 61 61 0 fill / 61px 61px 0;
+}
+.sheet-panel .ui-navigation-bar { padding-block: 16px 24px; }

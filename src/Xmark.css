@@ -1,0 +1,30 @@
+:is(.field-action button, .ui-xmark) {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: -8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+:is(.field-action button, .ui-xmark)::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  inset: 1px;
+  clip-path: inset(1px round 999px);
+  transition: clip-path var(--hover-duration) ease-in-out, opacity var(--hover-duration) ease-in-out;
+}
+@media (hover: hover) {
+  :is(.field-action button, .ui-xmark):hover::before { opacity: .05; }
+}
+:is(.field-action button, .ui-xmark):active::before { clip-path: inset(0px round 999px); transition-duration: var(--press-duration); opacity: .05; }
+:is(.field-action button, .ui-xmark):focus-visible { outline: 2px solid var(--field-accent, var(--buttons-accent-bg)); }

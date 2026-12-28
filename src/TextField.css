@@ -1,0 +1,129 @@
+@import "./tokens.css";
+:root, [data-theme="light"] {
+  --field-value: #181818;
+  --field-placeholder: rgb(93 93 92 / 90%);
+  --field-disabled: rgb(153 153 152 / 50%);
+  --field-resizer: #c9c9c8;
+}
+[data-theme="dark"] {
+  --field-value: white;
+  --field-placeholder: rgb(153 153 152 / 90%);
+  --field-disabled: rgb(93 93 92 / 50%);
+  --field-resizer: #464646;
+}
+[data-surface="light"] { --field-bg: var(--surface-2); }
+[data-surface="dark"] { --field-bg: var(--surface-1); }
+
+.ui-field {
+  --field-height: 48px;
+  --field-accent: #7b30e3;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--field-height);
+  padding: 0 16px;
+  border-radius: 26px;
+  color: var(--field-value);
+  font: var(--font-p1-regular);
+  cursor: text;
+}
+.ui-field[data-size="XL"] { --field-height: 52px; }
+.ui-field[data-size="M"] { --field-height: 44px; }
+.ui-field[data-size="S"] { --field-height: 40px; }
+.ui-field[data-top="true"] { --field-height: 62px; }
+.ui-field[data-top="true"][data-size="S"] { --field-height: 58px; }
+.ui-field[data-background="true"] { background: var(--field-bg, var(--surface-2)); }
+.ui-field > .ui-divider {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+}
+.field-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  padding-block: 16px;
+  cursor: inherit;
+}
+.ui-field[data-size="S"] .field-content { padding-block: 14px; }
+.field-line {
+  position: relative;
+  margin: -5px -1px;
+  padding-inline: 1px;
+  overflow: hidden;
+}
+.field-line:has(.field-prefix) input { caret-color: transparent; }
+.field-prefix {
+  width: max-content;
+  position: absolute;
+  top: 1px;
+  white-space: pre;
+  pointer-events: none;
+  color: transparent;
+}
+input:focus + .field-prefix::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 100%;
+  width: 2px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--field-accent);
+  animation: field-blink 1s steps(1) infinite;
+}
+@keyframes field-blink { 50% { opacity: 0; } }
+@media (forced-colors: active) {
+  .field-prefix { display: none; }
+  .field-line:has(.field-prefix) input { caret-color: auto; }
+}
+.ui-field input {
+  width: 100%;
+  display: block;
+  height: 22px;
+  padding: 0;
+  margin: 0;
+  box-sizing: content-box;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  caret-color: var(--field-accent);
+}
+.ui-field input:not(:focus) {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.field-caption, .field-error {
+  font: var(--font-p2-regular);
+  margin: -4.5px 0;
+  overflow-wrap: anywhere;
+}
+.field-caption, .ui-field input::placeholder,
+.ui-field:where(:has(input:placeholder-shown:not(:focus))) .field-icon {
+  color: var(--field-placeholder);
+  opacity: 1;
+}
+.field-caption { pointer-events: none; transition: transform 100ms ease-out; }
+.ui-field:has(input:placeholder-shown:not(:focus)):not(:has(.field-error)) .field-caption {
+  font-size: 17px;
+  transform: translateY(9.5px);
+}
+.field-error { color: #d9232e; }
+.ui-field input:focus::placeholder, .ui-field[data-disabled="true"],
+.ui-field[data-disabled="true"] :is(.field-caption, .field-icon),
+.ui-field input:disabled::placeholder { color: var(--field-disabled); }
+.ui-field input:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
+.ui-field[data-disabled="true"] { cursor: default; }
+.field-icon, .field-action { display: grid; place-items: center; flex: 0 0 20px; height: 20px; }
+.field-icon svg { width: 20px; height: 20px; }
+.ui-field:not(:focus-within) .field-action button:not(.search-mic) { visibility: hidden; }

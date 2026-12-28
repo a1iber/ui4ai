@@ -1,0 +1,10 @@
+.sheet-demo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: var(--page);
+}
+.stage > .sheet-demo { padding: 0; }
+.sheet-demo .ui-sheet[data-device="Mobile"] { align-self: end; }
+.sheet-demo .sheet-panel { min-height: 160px; }
+#storybook-root > .sheet-demo { height: 100vh; }

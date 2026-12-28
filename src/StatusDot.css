@@ -1,0 +1,17 @@
+:root, [data-theme="light"] {
+  --status-online: #dcf6de;
+  --status-busy: #ffe6e8;
+  --status-away: #fff8d6;
+  --status-focus: #f1e7ff;
+}
+[data-theme="dark"] {
+  --status-online: #0a390f;
+  --status-busy: #491d25;
+  --status-away: #493500;
+  --status-focus: #311554;
+}
+.ui-status-dot { flex: none; width: var(--dot); height: var(--dot); border-radius: 50%; }
+.ui-status-dot[data-status="Online"] { background: #089e17; }
+.ui-status-dot[data-status="Busy"] { background: #d9232e; }
+.ui-status-dot[data-status="Away"] { background: #ffc400; }
+.ui-status-dot[data-status="Focus"] { background: #7b30e3; }

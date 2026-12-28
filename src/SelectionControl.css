@@ -1,0 +1,70 @@
+@import "./controls.css";
+
+.ui-selection {
+  display: inline-grid;
+  position: relative;
+  vertical-align: middle;
+  width: 24px;
+  height: 24px;
+  --radius: 7px;
+  --hover-scale: calc(26 / 24);
+  --pressed-scale: calc(28 / 24);
+}
+.ui-selection[data-size="20"] {
+  width: 20px;
+  height: 20px;
+  --radius: 6px;
+  --hover-scale: 1.1;
+  --pressed-scale: 1.2;
+}
+.ui-selection input {
+  appearance: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius);
+  background: transparent;
+  cursor: pointer;
+}
+.ui-selection input::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  background: var(--controls-unselected);
+  transition: transform var(--hover-duration) ease-in-out, background-color 100ms ease-out;
+}
+.ui-selection input[type="radio"], .ui-selection input[type="radio"]::before { border-radius: 50%; }
+.ui-selection input[type="checkbox"]::before { clip-path: var(--normal); }
+.ui-selection input:checked::before,
+.ui-selection input[type="checkbox"]:indeterminate::before { background: var(--controls-selected); }
+.ui-selection svg {
+  position: absolute;
+  pointer-events: none;
+  fill: var(--controls-indicator);
+  opacity: 0;
+  transition: opacity 100ms ease-out;
+}
+.ui-selection input:checked + svg,
+.ui-selection input[type="checkbox"]:indeterminate + svg { opacity: 1; }
+.ui-selection:has(input:disabled) { opacity: .4; }
+.ui-selection input:disabled { cursor: default; }
+.ui-selection input:focus-visible { outline: 2px solid var(--focus-ring, var(--controls-selected)); outline-offset: 3px; }
+@media (hover: hover) {
+  .ui-selection input:enabled:hover::before { transform: scale(var(--hover-scale)); }
+}
+.ui-selection input:focus-visible::before { transform: scale(var(--hover-scale)); }
+.ui-selection input:enabled:active::before {
+  transform: scale(var(--pressed-scale));
+  transition-duration: var(--press-duration);
+}
+
+/* Figma outlines with 60% corner smoothing. */
+.ui-selection[data-size="24"] input[type="checkbox"] {
+  --normal: path("M0 11.2C0 7.27963 0 5.31945 0.762954 3.82207C1.43407 2.50493 2.50493 1.43407 3.82207 0.762954C5.31945 0 7.27963 0 11.2 0H12.8C16.7204 0 18.6806 0 20.1779 0.762954C21.4951 1.43407 22.5659 2.50493 23.237 3.82207C24 5.31945 24 7.27963 24 11.2V12.8C24 16.7204 24 18.6806 23.237 20.1779C22.5659 21.4951 21.4951 22.5659 20.1779 23.237C18.6806 24 16.7204 24 12.8 24H11.2C7.27963 24 5.31945 24 3.82207 23.237C2.50493 22.5659 1.43407 21.4951 0.762954 20.1779C0 18.6806 0 16.7204 0 12.8V11.2Z");
+}
+.ui-selection[data-size="20"] input[type="checkbox"] {
+  --normal: path("M0 9.6C0 6.23969 0 4.55953 0.653961 3.27606C1.2292 2.14708 2.14708 1.2292 3.27606 0.653961C4.55953 0 6.23969 0 9.6 0H10.4C13.7603 0 15.4405 0 16.7239 0.653961C17.8529 1.2292 18.7708 2.14708 19.346 3.27606C20 4.55953 20 6.23969 20 9.6V10.4C20 13.7603 20 15.4405 19.346 16.7239C18.7708 17.8529 17.8529 18.7708 16.7239 19.346C15.4405 20 13.7603 20 10.4 20H9.6C6.23969 20 4.55953 20 3.27606 19.346C2.14708 18.7708 1.2292 17.8529 0.653961 16.7239C0 15.4405 0 13.7603 0 10.4V9.6Z");
+}

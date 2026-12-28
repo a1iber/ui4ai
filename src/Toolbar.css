@@ -1,0 +1,34 @@
+[data-surface="light"] { --toolbar-bg: var(--surface-2); }
+[data-surface="dark"] { --toolbar-bg: var(--surface-1); }
+.ui-toolbar {
+  display: inline-flex;
+  width: max-content;
+  justify-self: safe center;
+  align-self: safe center;
+  background: var(--toolbar-bg, var(--surface-1));
+  border-radius: 999px;
+}
+.ui-toolbar[aria-orientation="vertical"] { flex-direction: column; }
+.ui-toolbar .ui-button::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  inset: 3px;
+  clip-path: inset(1px round 999px);
+  transition: clip-path var(--hover-duration) ease-in-out, opacity var(--hover-duration) ease-in-out;
+}
+@media (hover: hover) {
+  .ui-toolbar .ui-button:enabled:hover::before { opacity: .05; }
+}
+.ui-toolbar .ui-button:enabled:active::before { clip-path: inset(0px round 999px); transition-duration: var(--press-duration); opacity: .05; }
+.ui-toolbar > .ui-divider[aria-orientation="vertical"] {
+  height: auto;
+  margin: 12px 10px;
+}
+.ui-toolbar > .ui-divider[aria-orientation="horizontal"] {
+  width: auto;
+  margin: 12px 10px 11px;
+}

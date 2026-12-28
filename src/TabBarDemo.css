@@ -1,0 +1,6 @@
+.tab-demo {
+  display: grid;
+  place-items: center;
+  background: var(--page);
+}
+.tab-demo .ui-tab-backdrop { max-width: 393px; }

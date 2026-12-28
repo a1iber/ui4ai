@@ -1,0 +1,60 @@
+:root { --hover-duration: 160ms; --press-duration: 100ms; }
+@media (prefers-reduced-motion: reduce) {
+  :root { --hover-duration: 0ms; --press-duration: 0ms; }
+}
+:root {
+  --font-family: Roboto, sans-serif;
+  --font-h1-bold: 700 30px/32px var(--font-family);
+  --font-h2-bold: 700 24px/26px var(--font-family);
+  --font-h3-medium: 500 20px/24px var(--font-family);
+  --font-p1-medium: 500 17px/22px var(--font-family);
+  --font-p1-regular: 400 17px/22px var(--font-family);
+  --font-p1-light: 300 17px/22px var(--font-family);
+  --font-p2-medium: 500 15px/20px var(--font-family);
+  --font-p2-regular: 400 15px/20px var(--font-family);
+  --font-p2-light: 300 15px/20px var(--font-family);
+  --font-p3-regular: 400 13px/18px var(--font-family);
+  --font-p4-medium: 500 10px/13px var(--font-family);
+}
+
+:root, [data-theme="light"] {
+  --surface-scrim: rgb(24 24 24 / 15%);
+  --divider: rgb(24 24 24 / 10%);
+  --chat-author: #7b30e3;
+  --chat-time: #5d5d5c;
+  --text-tertiary: #999998;
+  --surface-1: #fff;
+  --popover-border: #fff;
+  --surface-2: #f0f0f0;
+  --page: #eaeae9;
+  --buttons-secondary-on-dark-bg: #ffffff;
+  --buttons-secondary-on-dark-content: #181818;
+  --buttons-primary-bg: #181818;
+  --buttons-primary-content: #ffffff;
+  --buttons-accent-bg: #7b30e3;
+  --buttons-accent-content: #ffffff;
+  --buttons-secondary-on-light-bg: #f0f0f0;
+  --buttons-secondary-on-light-content: #181818;
+  --buttons-ghost-content: #181818;
+}
+[data-theme="dark"] {
+  --surface-scrim: rgb(70 70 70 / 15%);
+  --chat-author: #c9a5ff;
+  --chat-time: #999998;
+  --text-tertiary: #5d5d5c;
+  --divider: rgb(240 240 240 / 15%);
+  --surface-1: #181818;
+  --popover-border: #323232;
+  --surface-2: #2b2b2b;
+  --page: #000;
+  --buttons-secondary-on-dark-bg: #181818;
+  --buttons-secondary-on-dark-content: #ffffff;
+  --buttons-primary-bg: #797978;
+  --buttons-primary-content: #ffffff;
+  --buttons-accent-bg: #7b30e3;
+  --buttons-accent-content: #ffffff;
+  --buttons-secondary-on-light-bg: #2b2b2b;
+  --buttons-secondary-on-light-content: #ffffff;
+  --buttons-ghost-content: #ffffff;
+}
+
