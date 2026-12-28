@@ -1,0 +1,6 @@
+html:root {
+  --font-family: "Roboto Variable", Roboto, sans-serif;
+}
+#storybook-root main {
+  padding-top: 16px;
+}
