@@ -2,9 +2,25 @@
 
 Набор React-компонентов для мобильных и десктопных интерфейсов. В каталоге 46 интерактивных примеров в семи разделах.
 
-**[Открыть каталог](https://ui4ai-catalog.netlify.app/)** · [Кнопка](https://ui4ai-catalog.netlify.app/#Button) · [Поле ввода](https://ui4ai-catalog.netlify.app/#TextField) · [Календарь](https://ui4ai-catalog.netlify.app/#Calendar)
+**[Открыть каталог](https://ui4ai-catalog.netlify.app/)**
 
-Для просмотра нужен доступ к проекту в Netlify. Локально каталог работает без авторизации.
+## Установка в React-проект
+
+Для проекта на Vite с React 19.2.0 и React DOM 19.2.0 выполните команду в папке приложения. Понадобится доступ к приватному репозиторию через Git.
+
+```sh
+npm install git+https://github.com/a1iber/ui4ai.git
+```
+
+Импортируйте компоненты из `ui4ai/src`. Стили подключаются вместе с компонентом.
+
+```jsx
+import { Button } from "ui4ai/src/Button.jsx";
+
+export function SaveButton({ onSave }) {
+  return <Button variant="accent" onClick={onSave}>Сохранить</Button>;
+}
+```
 
 ## Как пользоваться каталогом
 
@@ -12,11 +28,13 @@
 
 Примеры с импортами и обработчиками лежат в [src](./src) рядом с компонентами. Для кнопки это [Button.stories.jsx](./src/Button.stories.jsx).
 
-## Локальный запуск
+## Запуск каталога локально
 
-В корне проекта выполните команды с Node.js 24 и npm 11.
+Чтобы запустить каталог отдельно, скачайте исходники и установите зависимости. Понадобятся Git, Node.js 24 и npm 11.
 
 ```sh
+git clone https://github.com/a1iber/ui4ai.git
+cd ui4ai
 npm ci
 npm run catalog
 ```
