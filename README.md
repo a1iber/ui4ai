@@ -1,59 +1,43 @@
 # UI4AI
 
-В Storybook 46 интерактивных примеров в семи разделах. Панель настроек собрана на компонентах кита. Roboto для Storybook загружается локально из пакета Fontsource.
+Набор React-компонентов для мобильных и десктопных интерфейсов. В каталоге 46 интерактивных примеров в семи разделах.
 
-## Каталог UI4AI
+**[Открыть каталог](https://ui4ai-catalog.netlify.app/)** · [Кнопка](https://ui4ai-catalog.netlify.app/#Button) · [Поле ввода](https://ui4ai-catalog.netlify.app/#TextField) · [Календарь](https://ui4ai-catalog.netlify.app/#Calendar)
 
-После `npm ci` выполните `npm run catalog` для локальной разработки или `npm run build-catalog` для сборки. Файл `dist/UI4AI.html` можно открыть прямо в браузере. Для статического хостинга используйте содержимое `dist/catalog`.
+Для просмотра нужен доступ к проекту в Netlify. Локально каталог работает без авторизации.
 
-Каталог использует истории из `src`, панель Settings и компоненты кита. Вкладка «Код» показывает JSX для текущих параметров. Импорты, данные и обработчики передаются из приложения. Примеры их использования есть в соответствующих файлах `*.stories.jsx`. Вариант навигации со шторкой включается при ширине менее 980 px.
+## Как пользоваться каталогом
 
-## Запуск
+Выберите компонент и измените его настройки на вкладке **Параметры**. Например, у кнопки можно поменять размер, стиль и состояние. На вкладке **Код** появится JSX для выбранного варианта.
 
-Проверено на Node.js 24 и npm 11. В папке проекта выполните `npm ci`, затем `npm run storybook`. Каталог откроется на порту 6006. Команда `npm run build-storybook` создаёт папку `storybook-static` для статического хостинга. Команда `npm run dev` запускает отдельные примеры в Vite, начиная с Button.
+Примеры с импортами и обработчиками лежат в [src](./src) рядом с компонентами. Для кнопки это [Button.stories.jsx](./src/Button.stories.jsx).
 
-Команда `npm run previews` собирает отдельные HTML в `dist/previews`. Для каждой истории нужен один HTML-шаблон. Сборка проверяет пропущенные истории и совпадения имён. Для браузерного теста календарей после сборки выполните `npx playwright install chromium` и `node scripts/check-calendars.mjs`.
+## Локальный запуск
 
-## Результаты ревью
+В корне проекта выполните команды с Node.js 24 и npm 11.
 
-Проверены 46 историй. Удалены дублирующий шаблон GroupContainer и три неиспользуемых файла. Входные модули перенесены в HTML, чтобы импорт компонента не запускал его превью. Для GroupContainer оставлен адрес `/group-container.html`.
+```sh
+npm ci
+npm run catalog
+```
 
-Внутри одного модуля чипы используют Chip, слайдеры используют Range, а пикеры используют Wheel и PickerFrame. Индикатор статуса один для Avatar и Badge. За фокус и закрытие выпадающих панелей в Select, Calendar, Pagination и Breadcrumbs отвечает usePopup. GroupContainer принимает содержимое через children. В его истории используются Row и TextField.
+Откройте адрес, который Vite выведет в терминале.
 
-## Прямые импорты внутри кита
+<details>
+<summary>Storybook, сборка и проверка календарей</summary>
 
-В таблице указаны модули с зависимостями от других JS-модулей кита. Стили, изображения и файлы историй исключены.
-
-| Модуль | Импортирует |
+| Команда | Результат |
 | --- | --- |
-| Alert | Button |
-| Avatar | StatusDot |
-| AvatarGroup | Avatar |
-| Badge | StatusDot |
-| Breadcrumbs | usePopup, PagePicker |
-| Button | Loader |
-| Calendar | usePopup, ChevronUpDown, Button, IconButton, ChevronLeft, Pickers |
-| ContextMenu | Divider, ChevronRight |
-| GroupContainer | Divider |
-| IconButton | Button |
-| InputBar | TextField, IconButton, SearchIcons, ChevronRight |
-| Multiline | FieldContent, Divider |
-| NavigationBar | IconButton, ChevronLeft |
-| PagePicker | Pickers |
-| Pagination | Button, IconButton, ChevronLeft, usePopup, PagePicker |
-| Row | SelectionControl, Toggle, Divider, ChevronRight |
-| SearchField | TextField, Button, IconButton, SearchIcons |
-| Select | usePopup, ChevronUpDown, ContextMenu, Divider, FieldWarning |
-| Sheet | NavigationBar |
-| Sidebar | NavigationItem, IconButton, ChevronLeft |
-| Snackbar | Xmark, Button |
-| TabBarWithBlur | NavigationItem |
-| TextField | FieldContent, Xmark, Loader, Divider, FieldWarning |
-| Toast | Button |
-| Toolbar | Divider, IconButton |
-| Tooltip | Popover |
-| User | Row, Avatar |
-| calendarDemo | Calendar, demo |
-| chipDemo | Chips, demo, Gear |
-| pickerDemo | demo |
-| preview | Slider, Chips, TextField |
+| `npm run storybook` | Запускает Storybook на порту 6006 |
+| `npm run build-storybook` | Собирает Storybook в `storybook-static/` |
+| `npm run build-catalog` | Создаёт автономный файл `dist/UI4AI.html` и сайт в `dist/catalog/` |
+| `npm run previews` | Собирает отдельные примеры в `dist/previews/` |
+
+После сборки отдельных примеров можно проверить оба календаря.
+
+```sh
+npx playwright install chromium
+node scripts/check-calendars.mjs
+```
+
+</details>
